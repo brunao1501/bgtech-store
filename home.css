@@ -139,3 +139,48 @@
 .h-hero-copy h1{font-size:clamp(48px,5.2vw,84px)}
 .h-cat-art img.wide.a1:only-child{width:64%;bottom:0}
 @media(max-width:720px){.h-hero-stage{height:300px;width:94%}.h-why-it b{font-size:24px}.h-cat-art img.wide.a1:only-child{width:86%}}
+
+/* ===== Motion graphics ===== */
+.h-hero-stage{perspective:1200px}
+.h-it{transform:translate(calc(-50% + var(--mx,0px)),calc(-50% + var(--sy,0px) + var(--fy,0px) + var(--my,0px))) rotate(calc(var(--r,0deg) + var(--fr,0deg)));image-rendering:-webkit-optimize-contrast}
+.h-orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none}
+.h-orb.o1{width:46%;aspect-ratio:1;left:4%;top:10%;background:radial-gradient(circle,#8fc2ff,transparent 70%);animation:h-orb1 14s ease-in-out infinite}
+.h-orb.o2{width:40%;aspect-ratio:1;right:2%;bottom:6%;background:radial-gradient(circle,#b9f0dc,transparent 70%);animation:h-orb2 17s ease-in-out infinite}
+@keyframes h-orb1{50%{transform:translate(30%,20%) scale(1.15)}}
+@keyframes h-orb2{50%{transform:translate(-30%,-25%) scale(.9)}}
+.h-hero-copy h1 i{display:inline-block;animation:h-dot 2.4s 1.4s ease-in-out infinite}
+@keyframes h-dot{0%,100%{transform:none}50%{transform:translateY(-.12em) scale(1.25)}}
+
+.h-marquee{overflow:hidden;border-block:1px solid #eceff3;background:#fafbfc;padding:18px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.h-mq-track{display:flex;align-items:center;gap:28px;width:max-content;animation:h-mq 38s linear infinite}
+.h-mq-track span{font-size:clamp(20px,2vw,28px);font-weight:650;letter-spacing:-.03em;color:#9aa1ab;white-space:nowrap;transition:color .3s}
+.h-mq-track span:hover{color:var(--blue)}
+.h-mq-track i{font-style:normal;color:var(--blue);font-size:14px}
+.h-marquee:hover .h-mq-track{animation-play-state:paused}
+@keyframes h-mq{to{transform:translateX(-50%)}}
+
+.h-cat{transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(var(--lift,0px))}
+.h-cat:hover{--lift:-6px;transform:perspective(1000px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(-6px)}
+.h-shine{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(500px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),transparent 45%);opacity:0;transition:opacity .4s}
+.h-cat:hover .h-shine{opacity:1}
+.h-cat-art img{animation:h-bob 6s ease-in-out infinite;animation-play-state:paused}
+.h-cat.in .h-cat-art img{animation-play-state:running}
+.h-cat-art .a2{animation-delay:-2s}.h-cat-art .a3{animation-delay:-4s}
+@keyframes h-bob{50%{margin-bottom:10px}}
+
+.h-slide h2 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(6px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),filter .6s;transition-delay:calc(var(--i)*70ms)}
+.h-slide.is-on h2 .w{opacity:1;transform:none;filter:none}
+.h-ring::after{content:"";position:absolute;inset:-6%;border-radius:50%;border:1.5px dashed rgba(8,119,237,.25);animation:h-spin 40s linear infinite}
+@keyframes h-spin{to{transform:rotate(360deg)}}
+.h-shot.is-on img:only-child,.h-shot.is-on img.is-on{animation:h-hover 5s ease-in-out infinite}
+@keyframes h-hover{50%{translate:0 -14px}}
+
+.h-why-it{position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+.h-why-it:hover{transform:translateY(-4px);border-color:#cfe2fb;box-shadow:0 18px 40px rgba(16,40,70,.08)}
+.h-why-it em{font-style:normal}
+.h-why-it::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),#00c3ff);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.h-why-it.visible::before,.h-why-it.is-visible::before,.h-why-it.in::before{width:100%}
+.h-plus{animation:h-pulse 2.4s 1.5s ease-in-out infinite}
+@keyframes h-pulse{0%,100%{box-shadow:0 0 0 0 rgba(8,119,237,.35)}50%{box-shadow:0 0 0 12px rgba(8,119,237,0)}}
+
+@media(prefers-reduced-motion:reduce){.h-mq-track{animation:none}.h-slide h2 .w{opacity:1;transform:none;filter:none}}

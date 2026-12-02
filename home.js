@@ -40,7 +40,29 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .3 });
     cards.forEach(k => io.observe(k));
   }
+  // números contando
+  const why=document.querySelectorAll('.h-why-it');
+  const count=el=>{const n=+el.dataset.count,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+  if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(c=>reduce||count(c));io2.unobserve(e.target)}}),{threshold:.4});why.forEach(w=>io2.observe(w))}else why.forEach(w=>w.classList.add('in'));
+  // títulos dos destaques palavra por palavra
+  document.querySelectorAll('.h-slide h2').forEach(h=>{h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ')});
   if (reduce) return;
+
+  // inclinação 3D + brilho nos cartões de categoria
+  const fine=matchMedia('(pointer:fine)').matches;
+  if(fine) document.querySelectorAll('.h-cat').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--ty',`${(x-.5)*8}deg`);c.style.setProperty('--tx',`${(.5-y)*6}deg`);c.style.setProperty('--gx',`${x*100}%`);c.style.setProperty('--gy',`${y*100}%`)});
+    c.addEventListener('pointerleave',()=>{c.style.setProperty('--ty','0deg');c.style.setProperty('--tx','0deg')});
+  });
+  // abertura: flutuação contínua + parallax do mouse
+  let mx=0,my=0,tmx=0,tmy=0;
+  if(fine) addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+  const hItems=[...document.querySelectorAll('.h-it')].map((el,i)=>({el,depth:parseFloat(el.style.getPropertyValue('--px'))||0,ph:i*1.3}));
+  const loop=t=>{mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;const s=t/1000;
+    hItems.forEach(o=>{const d=Math.abs(o.depth)+.4;o.el.style.setProperty('--fy',`${Math.sin(s*.9+o.ph)*8*d}px`);o.el.style.setProperty('--fr',`${Math.sin(s*.6+o.ph)*1.2}deg`);o.el.style.setProperty('--mx',`${mx*-30*o.depth}px`);o.el.style.setProperty('--my',`${my*-20*o.depth}px`)});
+    requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
 
   const hero = document.querySelector('.h-hero');
   const items = [...document.querySelectorAll('.h-it')];
@@ -59,7 +81,7 @@
     // abertura: produtos se afastam em profundidades diferentes
     const hr = hero.getBoundingClientRect();
     const hp = clamp(-hr.top / Math.max(1, hr.height));
-    items.forEach(it => it.style.setProperty('--sy', `${hp * -160 * parseFloat(getComputedStyle(it).getPropertyValue('--px') || 0)}px`));
+    items.forEach(it => it.style.setProperty('--sy', `${hp * -160 * (parseFloat(it.style.getPropertyValue('--px')) || 0)}px`));
     // destaques
     const lr = launch.getBoundingClientRect();
     const lp = clamp(-lr.top / Math.max(1, launch.offsetHeight - innerHeight));
