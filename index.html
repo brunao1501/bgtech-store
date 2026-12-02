@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="BGTech Store: iPhone, Android, Apple Watch, iPad, tablets e Mac sob encomenda, com atendimento consultivo, 5% de desconto no Pix e parcelamento em até 12x." />
+  <meta name="description" content="BGTech Store: celulares Apple, Xiaomi, Redmi e POCO, relógios Amazfit e Apple Watch, tablets e notebooks sob encomenda, com atendimento consultivo, 5% de desconto no Pix e parcelamento em até 12x." />
   <meta name="theme-color" content="#ffffff" />
   <meta name="robots" content="index,follow" />
 
@@ -61,86 +61,125 @@
   </nav>
 
   <main id="conteudo" class="home">
-    <!-- 1. Abertura -->
+    <!-- 1. Abertura: várias categorias e marcas -->
     <section class="h-hero" aria-labelledby="h-title">
       <div class="h-hero-copy">
         <span class="eyebrow">BGTECH STORE · TECNOLOGIA SOB ENCOMENDA</span>
-        <h1 id="h-title"><span class="h-line">Sua próxima</span><span class="h-line">possibilidade<i>.</i></span></h1>
-        <p>iPhone, Android, Apple Watch, iPad, tablets e Mac escolhidos para a sua rotina, com preço no Pix e pedido direto pelo WhatsApp.</p>
+        <h1 id="h-title"><span class="h-line">Tecnologia para</span><span class="h-line">a sua rotina<i>.</i></span></h1>
+        <p>Celulares, relógios, tablets e notebooks das marcas que você procura, com preço no Pix e pedido direto pelo WhatsApp.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#lancamentos">Ver lançamentos</a>
-          <a class="btn btn-ghost" href="/produtos#sec-kits">Montar um kit</a>
+          <a class="btn btn-primary" href="#categorias">Ver categorias</a>
+          <a class="btn btn-ghost" href="/produtos">Ver todos os produtos</a>
         </div>
+        <ul class="h-brands" aria-label="Marcas que trabalhamos">
+          <li>Apple</li><li>Xiaomi</li><li>Redmi</li><li>POCO</li><li>Samsung</li><li>Amazfit</li><li>Realme</li>
+        </ul>
       </div>
       <div class="h-hero-stage" aria-hidden="true">
         <span class="h-glow"></span>
-        <img class="h-ph h-ph-1" src="assets/produtos/cores/iphone-18-pro-glacial.webp" alt="" />
-        <img class="h-ph h-ph-2" src="assets/produtos/cores/iphone-18-pro-bordo.webp" alt="" />
-        <img class="h-ph h-ph-3" src="assets/produtos/cores/iphone-18-pro-preto.webp" alt="" />
+        <img class="h-it h-it-mac" src="assets/produtos/cores/macbook-air-m5-azul-ceu.webp" alt="" style="--x:52%;--y:34%;--w:62%;--d:.1s;--px:-.4" />
+        <img class="h-it h-it-pad" src="assets/produtos/cores/xiaomi-pad-8-verde.webp" alt="" style="--x:18%;--y:44%;--w:40%;--r:-8deg;--d:.25s;--px:-1" />
+        <img class="h-it h-it-and" src="assets/produtos/cores/redmi-note-15-pro-plus-Azul.webp" alt="" style="--x:38%;--y:68%;--w:30%;--r:-6deg;--d:.4s;--px:.6" />
+        <img class="h-it h-it-iph" src="assets/produtos/cores/iphone-18-pro-preto.webp" alt="" style="--x:70%;--y:66%;--w:31%;--r:7deg;--d:.32s;--px:1" />
+        <img class="h-it h-it-wat" src="assets/produtos/cores/amazfit-balance-3-cinza.webp" alt="" style="--x:91%;--y:46%;--w:22%;--r:10deg;--d:.5s;--px:1.4" />
       </div>
-      <a class="h-scroll" href="#lancamentos" aria-label="Rolar para os lançamentos"><span></span></a>
+      <a class="h-scroll" href="#categorias" aria-label="Rolar para as categorias"><span></span></a>
     </section>
 
-    <!-- 2. Lançamentos (fixo enquanto rola) -->
-    <section class="h-launch" id="lancamentos" aria-label="Lançamentos">
+    <!-- 2. Categorias -->
+    <section class="section h-cats" id="categorias">
+      <div class="section-title center reveal">
+        <span class="eyebrow">CATEGORIAS</span>
+        <h2>O que você procura?</h2>
+        <p>Várias marcas em cada categoria, com o mesmo atendimento.</p>
+      </div>
+      <div class="h-cat-grid">
+        <a class="h-cat h-cat-big" href="/produtos#sec-iphone" data-cats="iphone,android">
+          <div class="h-cat-txt"><h3>Celulares</h3><p class="h-cat-brands">iPhone · Redmi · POCO · Xiaomi · Realme</p><p class="h-cat-price"></p><span class="h-go">Ver celulares →</span></div>
+          <div class="h-cat-art"><img class="a1" src="assets/produtos/cores/poco-x8-pro-verde.webp" alt="" /><img class="a2" src="assets/produtos/cores/iphone-18-pro-glacial.webp" alt="" /><img class="a3" src="assets/produtos/cores/redmi-note-15-pro-plus-Preto.webp" alt="" /></div>
+        </a>
+        <a class="h-cat" href="/produtos#sec-relogio" data-cats="relogio,watch">
+          <div class="h-cat-txt"><h3>Relógios</h3><p class="h-cat-brands">Apple Watch · Amazfit · Xiaomi · Redmi</p><p class="h-cat-price"></p><span class="h-go">Ver relógios →</span></div>
+          <div class="h-cat-art"><img class="a1" src="assets/produtos/cores/xiaomi-watch-s4-47mm-arco-iris.webp" alt="" /><img class="a2" src="assets/produtos/cores/w-ultra-black.webp" alt="" /></div>
+        </a>
+        <a class="h-cat" href="/produtos#sec-tablet" data-cats="tablet,ipad">
+          <div class="h-cat-txt"><h3>Tablets</h3><p class="h-cat-brands">iPad · Xiaomi Pad · Galaxy Tab · POCO Pad</p><p class="h-cat-price"></p><span class="h-go">Ver tablets →</span></div>
+          <div class="h-cat-art"><img class="a1 wide" src="assets/produtos/cores/galaxy-tab-s10-lite-cinza.webp" alt="" /><img class="a2 wide" src="assets/produtos/cores/ipad-air-m4-11-azul.webp" alt="" /></div>
+        </a>
+        <a class="h-cat h-cat-big" href="/produtos#sec-mac" data-cats="mac">
+          <div class="h-cat-txt"><h3>Notebooks e Mac</h3><p class="h-cat-brands">MacBook · iMac · Mac mini</p><p class="h-cat-price"></p><span class="h-go">Ver notebooks →</span></div>
+          <div class="h-cat-art"><img class="a1 wide" src="assets/produtos/cores/macbook-air-m5-estelar.webp" alt="" /></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Destaques (fixo enquanto rola) -->
+    <section class="h-launch" id="destaques" aria-label="Destaques">
       <div class="h-launch-sticky">
         <div class="h-launch-copy">
-          <article class="h-slide is-on" data-i="0">
-            <span class="eyebrow">LANÇAMENTO</span>
+          <article class="h-slide is-on">
+            <span class="eyebrow">LANÇAMENTO · APPLE</span>
             <h2>iPhone 18 Pro.</h2>
             <p class="h-sub">A nova geração Pro, em <b class="h-color">Preto</b>.</p>
             <p class="h-price" data-id="iphone-18-pro"></p>
             <a class="btn btn-primary" href="/produtos#iphone-18-pro">Comprar</a>
           </article>
-          <article class="h-slide" data-i="1">
-            <span class="eyebrow">NOVO</span>
-            <h2>iPhone Duo.</h2>
-            <p class="h-sub">Dois mundos em um só iPhone. Abre como um tablet, fecha no bolso.</p>
-            <p class="h-price" data-id="iphone-duo"></p>
-            <a class="btn btn-primary" href="/produtos#iphone-duo">Comprar</a>
+          <article class="h-slide">
+            <span class="eyebrow">CUSTO-BENEFÍCIO · REDMI</span>
+            <h2>Redmi Note 15 Pro+.</h2>
+            <p class="h-sub">Câmera, tela e bateria de topo por bem menos.</p>
+            <p class="h-price" data-id="redmi-note-15-pro-plus"></p>
+            <a class="btn btn-primary" href="/produtos#redmi-note-15-pro-plus">Comprar</a>
           </article>
-          <article class="h-slide" data-i="2">
-            <span class="eyebrow">O TOPO DA LINHA</span>
-            <h2>iPhone 18 Pro Max.</h2>
-            <p class="h-sub">A maior tela e a maior bateria da geração.</p>
-            <p class="h-price" data-id="iphone-18-pro-max"></p>
-            <a class="btn btn-primary" href="/produtos#iphone-18-pro-max">Comprar</a>
+          <article class="h-slide">
+            <span class="eyebrow">PARA ESTUDAR E TRABALHAR · XIAOMI</span>
+            <h2>Xiaomi Pad 8.</h2>
+            <p class="h-sub">Tela grande e fluida para estudar, desenhar e assistir.</p>
+            <p class="h-price" data-id="xiaomi-pad-8"></p>
+            <a class="btn btn-primary" href="/produtos#xiaomi-pad-8">Comprar</a>
+          </article>
+          <article class="h-slide">
+            <span class="eyebrow">NO PULSO · AMAZFIT</span>
+            <h2>Amazfit Balance 3.</h2>
+            <p class="h-sub">Saúde, treino e bateria para dias longe da tomada.</p>
+            <p class="h-price" data-id="amazfit-balance-3"></p>
+            <a class="btn btn-primary" href="/produtos#amazfit-balance-3">Comprar</a>
           </article>
         </div>
         <div class="h-launch-stage" aria-hidden="true">
           <span class="h-ring"></span>
-          <div class="h-shot is-on" data-i="0">
+          <div class="h-shot is-on h-colors">
             <img src="assets/produtos/cores/iphone-18-pro-preto.webp" alt="" data-c="Preto" />
             <img src="assets/produtos/cores/iphone-18-pro-prateado.webp" alt="" data-c="Prateado" />
             <img src="assets/produtos/cores/iphone-18-pro-glacial.webp" alt="" data-c="Glacial" />
             <img src="assets/produtos/cores/iphone-18-pro-bordo.webp" alt="" data-c="Bordô" />
           </div>
-          <div class="h-shot" data-i="1"><img src="assets/produtos/cores/iphone-duo-ceu-noturno.webp" alt="" /></div>
-          <div class="h-shot" data-i="2"><img src="assets/produtos/cores/iphone-18-pro-max-prateado.webp" alt="" /></div>
+          <div class="h-shot"><img src="assets/produtos/cores/redmi-note-15-pro-plus-Azul.webp" alt="" /></div>
+          <div class="h-shot h-shot-wide"><img src="assets/produtos/cores/xiaomi-pad-8-azul.webp" alt="" /></div>
+          <div class="h-shot"><img src="assets/produtos/cores/amazfit-balance-3-cinza.webp" alt="" /></div>
         </div>
-        <div class="h-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="h-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
     </section>
 
-    <!-- Android -->
-    <section class="section h-android" id="android">
+    <!-- 4. Por que a BGTech -->
+    <section class="section h-why">
       <div class="section-title center reveal">
-        <span class="eyebrow">ANDROID</span>
-        <h2>Também tem Android.</h2>
-        <p>Xiaomi, Redmi, POCO e Realme com o mesmo atendimento e preço no Pix.</p>
+        <span class="eyebrow">POR QUE A BGTECH</span>
+        <h2>Comprar tecnologia sem dor de cabeça.</h2>
       </div>
-      <div class="h-and-grid">
-        <a class="h-and" href="/produtos#redmi-note-15-pro-plus"><div class="h-and-art"><img src="assets/produtos/cores/redmi-note-15-pro-plus-Azul.webp" alt="Redmi Note 15 Pro+ 5G" /></div><span class="eyebrow">REDMI</span><h3>Note 15 Pro+ 5G</h3><p class="h-price" data-id="redmi-note-15-pro-plus"></p></a>
-        <a class="h-and" href="/produtos#poco-x8-pro"><div class="h-and-art"><img src="assets/produtos/cores/poco-x8-pro-Preto.webp" alt="POCO X8 Pro" /></div><span class="eyebrow">POCO</span><h3>X8 Pro</h3><p class="h-price" data-id="poco-x8-pro"></p></a>
-        <a class="h-and" href="/produtos#redmi-note-15-pro"><div class="h-and-art"><img src="assets/produtos/cores/redmi-note-15-pro-Natural.webp" alt="Redmi Note 15 Pro" /></div><span class="eyebrow">REDMI</span><h3>Note 15 Pro</h3><p class="h-price" data-id="redmi-note-15-pro"></p></a>
+      <div class="h-why-grid">
+        <div class="h-why-it reveal"><b>5% off</b><span>no Pix, em qualquer produto</span></div>
+        <div class="h-why-it reveal"><b>12x</b><span>no cartão de crédito</span></div>
+        <div class="h-why-it reveal"><b>WhatsApp</b><span>pedido e atendimento direto</span></div>
+        <div class="h-why-it reveal"><b>Consultoria</b><span>ajuda para escolher o modelo certo</span></div>
       </div>
-      <p class="h-and-more"><a class="btn btn-ghost" href="/produtos#sec-android">Ver todos os Android</a></p>
     </section>
 
-    <!-- 3. Kits -->
+    <!-- 5. Kits -->
     <section class="section h-kits" id="kits">
       <div class="section-title center reveal">
-        <span class="eyebrow">KITS APPLE</span>
+        <span class="eyebrow">KITS</span>
         <h2>Melhor juntos.</h2>
         <p>Monte o seu kit, escolha modelo e cor de cada item e economize no Pix.</p>
       </div>
@@ -163,8 +202,8 @@
     <section class="final-cta">
       <div class="final-cta-inner reveal">
         <img src="assets/logo-bgtech-web.png" alt="BGTech Store" width="180" height="70" />
-        <h2>Encontre a opção ideal para o seu perfil.</h2>
-        <p>Tecnologia escolhida para a sua rotina.</p>
+        <h2>Não achou o que procura?</h2>
+        <p>Trabalhamos sob encomenda. Diga o modelo e a gente cota para você.</p>
         <a class="btn btn-primary" data-wa="Olá BGTech Store! Quero fazer uma cotação." href="#">Fazer uma cotação</a>
       </div>
     </section>
