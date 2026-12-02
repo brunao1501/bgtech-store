@@ -134,7 +134,7 @@
     $('bp-swatches').innerHTML = colorsOf(p).map(c => {
       const v = find(sel.o, c);
       const ok = v && v[2] != null;
-      return `<button type="button" class="bp-sw${ok ? '' : ' off'}" role="radio" aria-checked="${c === sel.c}" aria-label="${esc(c)}${ok ? '' : ' (consultar)'}" title="${esc(c)}" data-c="${esc(c)}"><span style="background:${HEX[c] || '#bbb'}"></span></button>`;
+      return `<button type="button" class="bp-sw${ok ? '' : ' off'}" role="radio" aria-checked="${c === sel.c}" aria-label="${esc(c)}${ok ? '' : ' (indisponível)'}" title="${esc(c)}" data-c="${esc(c)}"><span style="background:${HEX[c] || '#bbb'}"></span></button>`;
     }).join('');
     $('bp-color-name').innerHTML = `Cor: <b>${sel.c}</b>`;
 
@@ -147,7 +147,7 @@
       const avail = p.v.some(x => x[0] === o && x[1] === sel.c);
       return `<button type="button" class="bp-opt${has && avail ? '' : ' off'}" role="radio" aria-checked="${o === sel.o}" data-o="${esc(o)}">
         <span><b>${o || 'Único'}</b>${avail ? '' : `<small>não disponível em ${sel.c}</small>`}</span>
-        <span class="bp-opt-price">${has ? `${brl(v[2])}<small>ou 12x de ${brl(v[3] / 12)}</small>` : 'Consultar'}</span>
+        <span class="bp-opt-price">${has ? `${brl(v[2])}<small>ou 12x de ${brl(v[3] / 12)}</small>` : 'Indisponível'}</span>
       </button>`;
     }).join('');
 
@@ -156,13 +156,13 @@
     const has = v && v[2] != null;
     const conf = [sel.o, sel.c].filter(Boolean).join(' · ');
     $('bp-sum-line').innerHTML = `<b>${p.nome}</b> · ${conf}`;
-    $('bp-pix').textContent = has ? brl(v[2]) : 'Consultar';
+    $('bp-pix').textContent = has ? brl(v[2]) : 'Indisponível';
     $('bp-card').innerHTML = has ? `ou no cartão<b>12x de ${brl(v[3] / 12)}</b>` : 'Valor confirmado<br>no atendimento';
     const msg = `Olá, BGTech Store! Vi no site e quero encomendar:\n\n*${p.nome}*\n• Configuração: ${sel.o || '—'}\n• Cor: ${sel.c}\n• Valor no site: ${has ? `${brl(v[2])} no Pix ou 12x de ${brl(v[3] / 12)}` : 'consultar'}\n\nPode confirmar disponibilidade e prazo?`;
     const url = `https://wa.me/${NUMBER}?text=${encodeURIComponent(msg)}`;
     $('bp-cta').href = url; $('bp-bar-cta').href = url;
     $('bp-cta-text').textContent = has ? 'Pedir pelo WhatsApp' : 'Consultar pelo WhatsApp';
-    $('bp-bar-price').textContent = has ? brl(v[2]) : 'Consultar';
+    $('bp-bar-price').textContent = has ? brl(v[2]) : 'Indisponível';
     $('bp-bar-cta').textContent = has ? 'Pedir' : 'Consultar';
     focusColor(first);
   }
